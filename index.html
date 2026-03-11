@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🧠 MemFlip – Memory Card Game</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">🧠 MemFlip</span>
+  <div class="nav-links">
+    <a onclick="showPage('home')">🏠 Home</a>
+    <a onclick="showPage('play')">🎮 Play</a>
+    <a onclick="showPage('scores')">🏆 Scores</a>
+    <a onclick="showPage('forum')">💬 Forum</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero-box">
+    <div class="big-emoji">🧩</div>
+    <h1>Memory Card<br/><span class="yellow">Flip Challenge</span></h1>
+    <p class="sub">Flip cards · Find pairs · Beat your time!</p>
+    <div class="btn-row">
+      <button class="btn green" onclick="showPage('play')">▶ Start Playing</button>
+      <button class="btn outline" onclick="showPage('scores')">🏆 High Scores</button>
+    </div>
+  </div>
+  <div class="tips-row">
+    <div class="tip">⚡<br/><b>How to Play</b><br/>Flip 2 cards. Find the match. Clear the board!</div>
+    <div class="tip">📊<br/><b>Scoring</b><br/>Fewer moves + faster = higher score!</div>
+    <div class="tip">🏆<br/><b>Compete</b><br/>Save your name and top the leaderboard!</div>
+    <div class="tip">👑<br/><b>Go Premium</b><br/>Unlock 8×8 hard mode &amp; exclusive themes!</div>
+  </div>
+</div>
+
+<!-- PLAY -->
+<div id="play" class="page">
+  <div class="play-top">
+    <h2>🎮 Play</h2>
+    <div class="mode-row">
+      <button class="mode-btn active" data-grid="4" data-free="1">🟢 Easy 4×4</button>
+      <button class="mode-btn" data-grid="6" data-free="1">🔵 Medium 6×6</button>
+      <button class="mode-btn prem-btn" data-grid="8" data-free="0">👑 Hard 8×8 🔒</button>
+    </div>
+  </div>
+  <div class="hud">
+    <div class="hud-box">⏱ <span id="timer">00:00</span></div>
+    <div class="hud-box">👆 <b id="moves">0</b> moves</div>
+    <div class="hud-box">✅ <b id="pairs">0</b>/<b id="total">0</b> pairs</div>
+    <button class="btn small" id="restartBtn">🔄 Restart</button>
+  </div>
+  <div class="progress-wrap"><div id="bar"></div></div>
+  <div id="grid" class="grid"></div>
+</div>
+
+<!-- SCORES -->
+<div id="scores" class="page">
+  <h2>🏆 Leaderboard</h2>
+  <div class="filter-row">
+    <button class="filter active" data-f="all">All</button>
+    <button class="filter" data-f="4">4×4</button>
+    <button class="filter" data-f="6">6×6</button>
+    <button class="filter" data-f="8">8×8 👑</button>
+  </div>
+  <div class="score-table">
+    <div class="score-head"><span>Rank</span><span>Player</span><span>Score</span><span>Moves</span><span>Grid</span></div>
+    <div id="score-rows"></div>
+    <p id="no-scores">No scores yet — go play first! 🎮</p>
+  </div>
+</div>
+
+<!-- FORUM -->
+<div id="forum" class="page">
+  <h2>💬 Community Forum</h2>
+  <div class="forum-wrap">
+    <div class="form-box">
+      <h3>✍️ Post a Comment</h3>
+      <input id="f-name" class="inp" placeholder="Your name" maxlength="25"/>
+      <input id="f-title" class="inp" placeholder="Post title" maxlength="60"/>
+      <textarea id="f-msg" class="inp" rows="4" placeholder="Share tips, strategies or feedback..." maxlength="400"></textarea>
+      <button class="btn green" id="postBtn">📤 Post</button>
+    </div>
+    <div id="posts"><p id="no-posts" style="color:#aaa;text-align:center;padding:2rem">Be the first to post! 👋</p></div>
+  </div>
+</div>
+
+<!-- WIN MODAL -->
+<div id="modal" class="modal-bg">
+  <div class="modal">
+    <div id="confetti"></div>
+    <div class="big-emoji">🎉</div>
+    <h2 class="yellow">You Won!</h2>
+    <div class="result-row">
+      <div class="res-box">Score<br/><b id="r-score"></b></div>
+      <div class="res-box">Moves<br/><b id="r-moves"></b></div>
+      <div class="res-box">Time<br/><b id="r-time"></b></div>
+    </div>
+    <input id="r-name" class="inp" placeholder="Enter your name to save score" maxlength="20"/>
+    <div class="btn-row">
+      <button class="btn green" id="saveBtn">💾 Save Score</button>
+      <button class="btn outline" id="againBtn">🔄 Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- PREMIUM MODAL -->
+<div id="prem-modal" class="modal-bg">
+  <div class="modal">
+    <div class="big-emoji">👑</div>
+    <h2 class="yellow">Unlock Premium</h2>
+    <p class="sub">Get access to everything!</p>
+    <ul class="prem-list">
+      <li>🔓 8×8 Hard mode (32 pairs!)</li>
+      <li>🏅 Achievement badges</li>
+      <li>🎨 Exclusive card themes</li>
+      <li>📈 Advanced stats</li>
+    </ul>
+    <div class="price-tag">₹99 / month &nbsp;·&nbsp; Cancel anytime</div>
+    <div class="btn-row">
+      <button class="btn green" onclick="unlockPremium()">✨ Unlock Now</button>
+      <button class="btn outline" onclick="closePremium()">Maybe Later</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
